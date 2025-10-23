@@ -1,0 +1,27 @@
+
+{% extends 'base.html.twig' %}
+{% block main %}
+    <article class="product">
+        <img src="{{ product.image }}" alt="{{ product.title }}" />
+        <h3>{{ product.title }}</h3>
+        <p>description du produit : {{ product.description }}</p>
+        <p>prix : {{ product.price }}</p>
+        {% if product.promoPrice is not null and product.promoPrice > 0 %}
+            <p>Prix promo : {{ product.promoPrice }} €</p>
+        {% endif %}
+        <h2>Ajouter au panier</h2>
+
+        {% if message is defined %}
+            <p>{{ message }}</p>
+        {% endif %}
+
+        <form method="post" action="{{ path('addToCart') }}">
+            <input type="hidden" name="product" value="{{ product.id }}">
+            <label>Nom : <input type="text" name="name" required></label><br>
+            <label>Prénom : <input type="text" name="surname"></label><br>
+            <label>Email : <input type="email" name="email" required></label><br>
+            <button type="submit">Ajouter au panier</button>
+        </form>
+
+    </article>
+{% endblock main %}

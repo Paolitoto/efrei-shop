@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block main %}
+
+    {% if product %}
+        <h3>Le produit "{{ product.title }}" a bien été créé !</h3>
+    {% endif %}
+
+    <h1>Créer un produit</h1>
+    <form method="post">
+        <label>
+            <input name="title" placeholder="Titre" />
+        </label>
+        <br>
+        <label>
+            <textarea name="description" placeholder="Description"></textarea>
+        </label>
+        <br>
+        <label>
+            <input type="number" name="price" placeholder="Prix" step="0.01" />
+        </label>
+        <br>
+        <label>
+            <input type="number" name="promo_price" placeholder="Prix promo (optionnel)" step="0.01" />
+        </label>
+        <br>
+        <label>
+            <input type="url" name="image" placeholder="URL de l'image" />
+        </label>
+        <br>
+        <button type="submit">Créer le produit</button>
+    </form>
+
+{% endblock main %}

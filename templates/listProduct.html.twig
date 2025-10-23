@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block main %}
+
+    <h1>Voici tous nos produits</h1>
+
+    <section class="grid">
+        {% for product in products %}
+            <article class="product">
+                <a href="{{ path('product', {'id': product.id}) }}">
+                    <img src="{{ product.image }}" alt="{{ product.title }}" />
+                    <h3>{{ product.title }}</h3>
+                    <p>Prix : {{ product.price }} €</p>
+
+                    {% if product.promoPrice is not null and product.promoPrice > 0 %}
+                        <p>Prix promo : {{ product.promoPrice }} €</p>
+                    {% endif %}
+                </a>
+
+                <div class="actions">
+                    <a href="{{ path('deleteProduct', {'id': product.id}) }}" class="delete">
+                        <h4>Supprimer l'article</h4>
+                    </a>
+                    <a href="{{ path('updateProduct', {'id': product.id}) }}" class="update">
+                        <h4>Modifier l'article</h4>
+                    </a>
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+
+{% endblock main %}

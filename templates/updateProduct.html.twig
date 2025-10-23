@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block main %}
+
+    <h1>Modifier le produit "{{ product.title }}"</h1>
+    <form method="post">
+        <label>
+            <input name="title"  placeholder="{{ product.title }}" required minlength="5" value="{{ product.title }}" />
+        </label>
+        <br>
+        <label>
+            <textarea name="description" placeholder="{{ product.description }}" required minlength="5">{{ product.description }}</textarea>
+        </label>
+        <br>
+        <label>
+            <input type="number" name="price"  placeholder="{{ product.price }}" step="0.01" min="0.01" required value="{{ product.price }}" />
+        </label>
+        <br>
+        <label>
+            <input type="number" name="promo_price" placeholder="{{ product.promoPrice }}" step="0.01" min="0.01" value="{{ product.promoPrice }}" />
+        </label>
+        <br>
+        <label>
+            <input type="url" name="image" placeholder="{{ product.image }}" required />
+        </label>
+        <br>
+        <button type="submit">Modifier le produit</button>
+    </form>
+
+{% endblock main %}
